@@ -170,10 +170,36 @@ const styles = {
     color: "#5f5751",
     marginTop: 20,
   },
-  timelineList: {
+  timelineWrap: {
+    position: "relative",
     marginTop: 28,
+    paddingLeft: 28,
+  },
+  timelineLine: {
+    position: "absolute",
+    left: 9,
+    top: 0,
+    bottom: 0,
+    width: 2,
+    background:
+      "linear-gradient(to bottom, rgba(210,123,142,0.25), rgba(193,94,119,0.6), rgba(210,123,142,0.15))",
+  },
+  timelineList: {
     display: "grid",
-    gap: 16,
+    gap: 18,
+  },
+  timelineItemWrap: {
+    position: "relative",
+  },
+  timelineDot: {
+    position: "absolute",
+    left: -25,
+    top: 24,
+    width: 14,
+    height: 14,
+    borderRadius: "50%",
+    background: "#d27b8e",
+    boxShadow: "0 0 0 6px rgba(210,123,142,0.15)",
   },
   timelineItem: {
     background: "#fbf7f5",
@@ -401,54 +427,59 @@ export default function WeddingContributionPage() {
   const timeline = useMemo(
     () => [
       [
-        "2015",
-        "The debate team origin story",
-        "They met in high school on the debate team, which is a very classy way of saying their love story began with organised arguing.",
-      ],
-      [
         "2016",
-        "Catfish, but make it romantic",
-        "Yuvi created a fake Instagram account to catfish Preno. Bold. Unhinged. Weirdly effective.",
+        "The Beginning",
+        "Yuvi and Preno met in high school on the debate team, where their story began with competitive arguments, quick comebacks, and plenty of banter. Around the same time, Yuvi created a fake Instagram account to talk to Preno—bold, chaotic, and strangely effective. Through late-night messages they became close friends, although Preno briefly disappeared and ghosted Yuvi for a while, adding a little mystery to the growing connection.",
       ],
       [
-        "Late 2016",
-        "Late-night texts and a tiny ghosting phase",
-        "They became friends through late-night messages, then Preno briefly vanished as if mystery was a personality trait.",
+        "2017",
+        "Officially Dating",
+        "After feelings became clear, they reconnected and officially started dating. ❤️",
       ],
       [
-        "Mid 2017",
-        "Jealousy enters the chat",
-        "Yuvi started talking to another guy and Preno suddenly discovered clarity, feelings, and probably mild panic.",
+        "2018",
+        "University Life Begins",
+        "Preno was already at university while Yuvi was still in high school, focusing on her studies, while Preno approached academics a little more casually. 🍺",
       ],
       [
-        "Late 2017",
-        "Officially dating",
-        "After an awkward reunion and just enough drama, they finally made it official.",
+        "2019",
+        "Growing Together",
+        "Their relationship deepened as they balanced studies and life changes. They started going to university together and also met each other’s families. 🏫",
       ],
       [
-        "2018 - 2020",
-        "University era",
-        "Preno was skipping lectures and collecting questionable decisions while Yuvi was studying hard, stressing properly, and keeping the relationship academically respectable.",
+        "2020",
+        "Casual Jobs",
+        "They both started working part-time—Yuvi as a tutor at DUT and Preno at The Great Yellow Brick Company. As university was wrapping up, they navigated the transition into the next stage of their lives. 💼",
       ],
       [
-        "2021 - 2022",
-        "Lockdown love and Bugzi",
-        "Covid meant talking through the gate like a dramatic movie scene. It also brought baby guinea pig Bugzi into their world.",
+        "2021",
+        "Lockdown Love",
+        "During Covid lockdowns, they found creative ways to stay connected—talking through the gate like a dramatic movie scene and sometimes sneaking out just to see each other. 🤐",
+      ],
+      [
+        "2022",
+        "Bugzi Joins the Family",
+        "Their baby guinea pig Bugzi became a much-loved addition to their little family. At the end of 2022, Yuvi got her first corporate job in Sandton at Huawei Technologies as a Network Engineer. 🐹",
       ],
       [
         "2023",
-        "Sandton, cars, and Oreo",
-        "Johannesburg life began, Oreo joined the family, Yuvi got her black Audi A1, Preno got his white Ford Fiesta, and weekends became sacred.",
+        "Sandton Adventures",
+        "At the beginning of 2023, Preno got his first corporate job in Sandton at BlueSky as a Data Analyst. Life in Sandton began, Oreo joined the family, Yuvi finally bought her black Audi A1, Preno bought his white Ford Fiesta, and weekends together became sacred. 🏁🍔🌿",
       ],
       [
         "2024",
-        "Moving in",
-        "One home, one routine, and probably immediate discussions about cupboard space and whose charger is whose.",
+        "A Home of Their Own",
+        "They moved in together and later bought a house, starting a new chapter of building a home and sharing everyday life. 🏡",
       ],
       [
-        "2025 - 2026",
-        "Cape Town to wedding planning",
-        "After Cape Town and saying goodbye to sweet Bugzi in November 2025, they arrived at the best chapter yet: planning their wedding.",
+        "2025",
+        "A Difficult Goodbye",
+        "They moved to Cape Town as jobs changed and life improved. Preno finally proposed, beginning the excitement of their next chapter. Later that year, they said goodbye to their beloved baby Bugzi. 💔",
+      ],
+      [
+        "2026",
+        "Wedding Planning",
+        "The journey now leads to their biggest celebration yet: planning their wedding and preparing for the future together. 💍",
       ],
     ],
     []
@@ -510,25 +541,29 @@ export default function WeddingContributionPage() {
         <div style={styles.container}>
           <div style={styles.card}>
             <div style={styles.eyebrow}>Our story</div>
-            <h2 style={styles.heading}>
-              A timeline of chaos, love, and very good timing
-            </h2>
+            <h2 style={styles.heading}>How I Met My Fiancé</h2>
 
-            <div style={styles.timelineList}>
-              {timeline.map(([year, title, text]) => (
-                <motion.div
-                  key={year + title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45 }}
-                  style={styles.timelineItem}
-                >
-                  <div style={styles.yearBadge}>{year}</div>
-                  <h3 style={styles.timelineTitle}>{title}</h3>
-                  <p style={styles.paragraph}>{text}</p>
-                </motion.div>
-              ))}
+            <div style={styles.timelineWrap}>
+              <div style={styles.timelineLine} />
+              <div style={styles.timelineList}>
+                {timeline.map(([year, title, text]) => (
+                  <motion.div
+                    key={year + title}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45 }}
+                    style={styles.timelineItemWrap}
+                  >
+                    <div style={styles.timelineDot} />
+                    <div style={styles.timelineItem}>
+                      <div style={styles.yearBadge}>{year}</div>
+                      <h3 style={styles.timelineTitle}>{title}</h3>
+                      <p style={styles.paragraph}>{text}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -543,7 +578,7 @@ export default function WeddingContributionPage() {
             <div style={styles.galleryTrackWrap}>
               <motion.div
                 animate={{ x: [0, -1164] }}
-                transition={{ repeat: Infinity, duration: 38, ease: "linear" }}
+                transition={{ repeat: Infinity, duration: 42, ease: "linear" }}
                 style={styles.galleryTrack}
               >
                 {[...memoryImages, ...memoryImages].map((img, i) => (
@@ -580,10 +615,17 @@ export default function WeddingContributionPage() {
                 <div style={{ ...styles.eyebrow, color: "#f4c4d0" }}>
                   A little wedding gift
                 </div>
-                <h3 style={{ fontSize: 32, margin: "10px 0 0", lineHeight: 1.1 }}>
+                <h3
+                  style={{ fontSize: 32, margin: "10px 0 0", lineHeight: 1.1 }}
+                >
                   Gift details
                 </h3>
-                <p style={{ ...styles.paragraph, color: "rgba(255,255,255,0.88)" }}>
+                <p
+                  style={{
+                    ...styles.paragraph,
+                    color: "rgba(255,255,255,0.88)",
+                  }}
+                >
                   You can copy any detail below with one click.
                 </p>
               </div>
@@ -627,6 +669,14 @@ export default function WeddingContributionPage() {
           div[style*="width: 180px"] {
             width: 150px !important;
             height: 195px !important;
+          }
+
+          div[style*="padding-left: 28px"] {
+            padding-left: 22px !important;
+          }
+
+          div[style*="left: -25"] {
+            left: -19px !important;
           }
         }
       `}</style>
